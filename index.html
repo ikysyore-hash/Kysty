@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYSTY - Official Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+    body{background:#070a13;color:#f8fafc;min-height:100vh;overflow-x:hidden;
+      background-image:radial-gradient(circle at 20% 20%,rgba(14,165,233,.14),transparent 40%),
+      radial-gradient(circle at 80% 80%,rgba(139,92,246,.14),transparent 40%)}
+    .topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+      padding:10px 14px;background:rgba(7,10,19,.92);backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(56,189,248,.18)}
+    .topbar-brand{font-size:17px;font-weight:900;letter-spacing:1px;color:#38bdf8}
+    .status-online{font-size:10px;font-weight:800;color:#22c55e;border:1px solid rgba(34,197,94,.45);
+      background:rgba(34,197,94,.12);padding:4px 10px;border-radius:99px}
+    .container{max-width:1120px;margin:0 auto;padding:18px 8px 60px}
+    header{text-align:center;margin-bottom:16px}
+    .brand-badge{display:inline-block;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);
+      color:#38bdf8;font-size:10px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:8px}
+    header h1{font-size:clamp(22px,5vw,38px);font-weight:900;margin-bottom:6px}
+    header h1 span{color:#38bdf8}
+    header p{color:#94a3b8;font-size:12px;max-width:520px;margin:0 auto;line-height:1.5}
+    .channel-btn-wrap{margin-top:12px}
+    .channel-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:99px;
+      background:linear-gradient(135deg,rgba(14,165,233,.25),rgba(139,92,246,.25));
+      border:1px solid rgba(56,189,248,.5);color:#f8fafc;font-size:12px;font-weight:700;text-decoration:none}
+    .search-box{max-width:480px;margin:14px auto 16px;padding:0 4px}
+    .search-box input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.28);
+      background:rgba(15,23,42,.88);color:#f8fafc;font-size:13px;outline:none}
+    .catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    @media(min-width:768px){.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+      .container{padding:30px 18px 70px}}
+    .card{background:rgba(11,17,32,.95);border:1px solid rgba(56,189,248,.28);border-radius:12px;
+      padding:7px;display:flex;flex-direction:column;min-width:0;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+    .brand-box{width:100%;aspect-ratio:1/1;border-radius:8px;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;margin-bottom:6px;position:relative;overflow:hidden;
+      border:1px solid rgba(255,255,255,.14)}
+    .platform-tag{position:absolute;top:4px;right:4px;background:rgba(16,185,129,.92);color:#fff;
+      font-size:7px;font-weight:800;padding:2px 5px;border-radius:4px}
+    .promo-tag{position:absolute;top:4px;left:4px;background:linear-gradient(45deg,#ef4444,#f97316);
+      color:#fff;font-size:7px;font-weight:800;padding:2px 4px;border-radius:4px}
+    .box-title{font-size:13px;font-weight:900;letter-spacing:1.5px;color:#fff}
+    .box-sub{font-size:7px;font-weight:700;color:#fff;margin-top:3px;text-transform:uppercase;
+      background:rgba(0,0,0,.38);padding:2px 5px;border-radius:99px;max-width:92%;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .g1{background:linear-gradient(135deg,#0ea5e9,#1e1b4b)}
+    .g2{background:linear-gradient(135deg,#8b5cf6,#0f172a)}
+    .g3{background:linear-gradient(135deg,#ef4444,#1e1b4b)}
+    .g4{background:linear-gradient(135deg,#06b6d4,#0f172a)}
+    .g5{background:linear-gradient(135deg,#f97316,#1e1b4b)}
+    .g6{background:linear-gradient(135deg,#ec4899,#0f172a)}
+    .g7{background:linear-gradient(135deg,#10b981,#064e3b)}
+    .g8{background:linear-gradient(135deg,#f59e0b,#451a03)}
+    .g9{background:linear-gradient(135deg,#6366f1,#0f172a)}
+    .g10{background:linear-gradient(135deg,#14b8a6,#1e1b4b)}
+    .g11{background:linear-gradient(135deg,#e11d48,#1e1b4b)}
+    .g12{background:linear-gradient(135deg,#3b82f6,#172554)}
+    .g13{background:linear-gradient(135deg,#a855f7,#1e1b4b)}
+    .card h3{font-size:9.5px;font-weight:800;margin-bottom:4px;color:#f8fafc;text-align:center;
+      line-height:1.25;min-height:24px;display:flex;align-items:center;justify-content:center}
+    .meta-row{display:flex;justify-content:space-between;font-size:8px;color:#94a3b8;margin-bottom:6px}
+    .stock-ready{color:#22c55e;font-weight:700}
+    .variant-group{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-bottom:6px}
+    .variant-single{margin-bottom:6px}
+    .variant-btn{padding:5px 2px;font-size:8px;font-weight:700;border-radius:5px;
+      border:1px solid rgba(148,163,184,.28);background:rgba(30,41,59,.9);color:#cbd5e1;cursor:pointer}
+    .variant-btn.active{background:#0ea5e9;border-color:#38bdf8;color:#fff}
+    .variant-perm{width:100%;text-align:center;padding:5px 2px;font-size:8px;font-weight:700;
+      border-radius:5px;background:rgba(14,165,233,.16);border:1px solid rgba(56,189,248,.45);color:#38bdf8}
+    .price-box{display:flex;flex-direction:column;align-items:center;justify-content:center;
+      margin-bottom:6px;min-height:22px}
+    .price-old{color:#94a3b8;text-decoration:line-through;font-size:8px}
+    .price-current{color:#22c55e;font-size:11px;font-weight:800}
+    .btn-group{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+    .btn{width:100%;text-align:center;text-decoration:none;background:linear-gradient(135deg,#0ea5e9,#2563eb);
+      color:#fff;font-weight:800;font-size:9px;padding:7px 4px;border-radius:6px;border:none;cursor:pointer;display:block}
+    .btn-qris{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.45);color:#4ade80}
+    @media(min-width:768px){
+      .card{padding:12px;border-radius:16px}.box-title{font-size:22px}.box-sub{font-size:10px}
+      .card h3{font-size:14px;min-height:36px}.meta-row{font-size:11px}
+      .variant-btn,.variant-perm{font-size:11px;padding:6px 4px}
+      .price-current{font-size:16px}.price-old{font-size:11px}
+      .btn{font-size:12px;padding:9px 10px}.platform-tag,.promo-tag{font-size:9px;padding:3px 6px}
+    }
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(2,6,23,.9);backdrop-filter:blur(6px);
+      z-index:999;align-items:center;justify-content:center;padding:20px}
+    .modal-overlay.active{display:flex}
+    .modal-box{background:#0f172a;border:1px solid rgba(56,189,248,.4);border-radius:18px;
+      padding:22px;max-width:340px;width:100%;text-align:center}
+    .modal-box h3{margin-bottom:6px;font-size:17px}
+    .modal-box p{color:#94a3b8;font-size:12px;margin-bottom:12px}
+    .modal-box img{width:100%;border-radius:12px;margin-bottom:12px;background:#fff;padding:6px}
+    .qris-error{display:none;color:#fca5a5;font-size:12px;margin-bottom:12px;
+      background:rgba(239,68,68,.15);padding:10px;border-radius:8px;line-height:1.4}
+    .btn-close{width:100%;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,.25);
+      padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+    footer{text-align:center;margin-top:36px;color:#64748b;font-size:12px}
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-brand">KYSTY</div>
+    <span class="status-online">ONLINE</span>
+  </nav>
+  <div class="container">
+    <header>
+      <div class="brand-badge">KYSTY OFFICIAL STORE</div>
+      <h1>Katalog Produk <span>Terlengkap</span></h1>
+      <p>Semua produk <strong>Ready &amp; Open</strong> (Support Android)! Bayar via QRIS &amp; order cepat via WhatsApp.</p>
+      <div class="channel-btn-wrap">
+        <a href="https://whatsapp.com/channel/0029VbCbXd8KWEKuO30URz1u" class="channel-btn" target="_blank" rel="noopener">&#128226; Klik Link Saluran</a>
+      </div>
+    </header>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Cari produk... (contoh: Kysty, Drip, Phantom)" oninput="cariProduk()">
+    </div>
+    <main class="catalog-grid" id="catalog-grid"></main>
+    <footer>&copy; 2026 KYSTY. All rights reserved.</footer>
+  </div>
+
+  <div class="modal-overlay" id="qris-modal" onclick="if(event.target===this)tutupQris()">
+    <div class="modal-box">
+      <h3>Pembayaran QRIS</h3>
+      <p id="qris-desc">Scan kode QRIS di bawah ini.</p>
+      <img id="qris-img" src="qris.jpg" alt="QRIS KYSTY"
+        onerror="this.style.display='none';document.getElementById('qris-error').style.display='block';"
+        onload="this.style.display='block';document.getElementById('qris-error').style.display='none';">
+      <div id="qris-error" class="qris-error">Gambar <b>qris.jpg</b> belum ada di repo GitHub. Pastikan kamu sudah upload file gambar bernama persis <b>qris.jpg</b> (huruf kecil semua).</div>
+      <button type="button" class="btn-close" onclick="tutupQris()">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    var WA = "6283180424095";
+    var DATA = [
+      {id:"drip-client",name:"Drip Client (No Root)",sub:"DRIP CLIENT",g:"g2",sold:215,v:[["1H","1 Hari",12000],["3H","3 Hari",24000],["7H","7 Hari",50000],["30H","30 Hari",115000]]},
+      {id:"drip-wire",name:"Drip Wire FF (No Root)",sub:"DRIP WIRE",g:"g3",sold:624,v:[["1H","1 Hari",11000],["3H","3 Hari",22000],["7H","7 Hari",48000],["30H","30 Hari",110000]]},
+      {id:"rezzx-ff",name:"Rezzx FF (No Root)",sub:"REZZX",g:"g6",sold:895,v:[["1H","1 Hari",11000],["3H","3 Hari",22000],["7H","7 Hari",45000],["30H","30 Hari",105000]]},
+      {id:"kysty-v1",name:"Kysty V1 (No Root)",sub:"KYSTY V1",g:"g1",sold:142,promo:"PROMO",old:80000,perm:true,v:[["Permanen","Permanen",35000]]},
+      {id:"silent-cheats",name:"Silent Cheats FF (No Root)",sub:"SILENT CHEATS",g:"g7",sold:94,v:[["1H","1 Hari",10000],["3H","3 Hari",20000],["7H","7 Hari",45000],["30H","30 Hari",100000]]},
+      {id:"wolf-cheats",name:"Wolf Cheats FF (No Root)",sub:"WOLF CHEATS",g:"g11",sold:64,v:[["1H","1 Hari",10000],["3H","3 Hari",20000],["7H","7 Hari",44000],["30H","30 Hari",98000]]},
+      {id:"xreg-ff",name:"Xreg FF (No Root)",sub:"XREG FF",g:"g12",sold:248,v:[["1H","1 Hari",10000],["3H","3 Hari",19000],["7H","7 Hari",40000],["30H","30 Hari",92000]]},
+      {id:"myth-ff",name:"Myth FF (No Root)",sub:"MYTH FF",g:"g8",sold:53,v:[["1H","1 Hari",9000],["3H","3 Hari",18000],["7H","7 Hari",38000],["30H","30 Hari",90000]]},
+      {id:"phantom-ff",name:"Phantom FF (No Root)",sub:"PHANTOM",g:"g4",sold:328,v:[["1H","1 Hari",9000],["3H","3 Hari",18000],["7H","7 Hari",36000],["30H","30 Hari",85000]]},
+      {id:"zytron-pro",name:"Zytron Pro FF (Root)",sub:"ZYTRON PRO",g:"g9",sold:86,v:[["1H","1 Hari",9000],["3H","3 Hari",17000],["7H","7 Hari",35000],["30H","30 Hari",88000]]},
+      {id:"br-mods",name:"BR Mods FF (No Root)",sub:"BR MODS",g:"g10",sold:29,v:[["1H","1 Hari",9000],["3H","3 Hari",17000],["7H","7 Hari",34000],["30H","30 Hari",82000]]},
+      {id:"aimhack-ff",name:"Aimhack FF (No Root)",sub:"AIMHACK",g:"g5",sold:299,v:[["1H","1 Hari",9000],["3H","3 Hari",16000],["7H","7 Hari",32000],["30H","30 Hari",78000]]},
+      {id:"patoteam-ff",name:"Patoteam FF (No Root)",sub:"PATOTEAM",g:"g13",sold:53,v:[["1H","1 Hari",9000],["3H","3 Hari",15000],["7H","7 Hari",30000],["30H","30 Hari",75000]]}
+    ];
+
+    function fmt(n){return "Rp " + Number(n).toLocaleString("id-ID");}
+
+    function render(){
+      var grid = document.getElementById("catalog-grid");
+      var out = "";
+      for(var i=0;i<DATA.length;i++){
+        var p = DATA[i];
+        var v0 = p.v[0];
+        var waMsg = encodeURIComponent("Halo min, mau order "+p.name+" - "+v0[1]+" ("+fmt(v0[2])+")");
+        var vHtml = "";
+        if(p.perm){
+          vHtml = '<div class="variant-single"><div class="variant-perm">Permanen</div></div>';
+        } else {
+          vHtml = '<div class="variant-group">';
+          for(var j=0;j<p.v.length;j++){
+            var vv = p.v[j];
+            vHtml += '<button type="button" class="variant-btn'+(j===0?' active':'')+'" onclick="pilih('+i+','+j+',this)">'+vv[0]+'</button>';
+          }
+          vHtml += '</div>';
+        }
+        var oldHtml = p.old ? '<span class="price-old">'+fmt(p.old)+'</span>' : '';
+        var promoHtml = p.promo ? '<span class="promo-tag">&#128293; '+p.promo+'</span>' : '';
+        out += '<div class="card" data-name="'+p.name.toLowerCase()+'">'
+          + '<div class="brand-box '+p.g+'"><span class="platform-tag">ANDROID</span>'+promoHtml
+          + '<div class="box-title">KYSTY</div><div class="box-sub">'+p.sub+'</div></div>'
+          + '<h3>'+p.name+'</h3>'
+          + '<div class="meta-row"><span>Terjual '+p.sold+'</span><span class="stock-ready">Ready</span></div>'
+          + vHtml
+          + '<div class="price-box">'+oldHtml+'<span class="price-current" id="pr-'+p.id+'">'+fmt(v0[2])+'</span></div>'
+          + '<div class="btn-group">'
+          + '<a id="wa-'+p.id+'" href="https://wa.me/'+WA+'?text='+waMsg+'" class="btn" target="_blank" rel="noopener">BUY</a>'
+          + '<button type="button" id="qr-'+p.id+'" class="btn btn-qris" onclick="bukaQris(this)" data-info="'+p.name+' ('+v0[1]+') - '+fmt(v0[2])+'">QRIS</button>'
+          + '</div></div>';
+      }
+      grid.innerHTML = out;
+    }
+
+    function pilih(pi, vi, btn){
+      var p = DATA[pi];
+      var vv = p.v[vi];
+      var all = btn.parentNode.querySelectorAll(".variant-btn");
+      for(var k=0;k<all.length;k++) all[k].classList.remove("active");
+      btn.classList.add("active");
+      document.getElementById("pr-"+p.id).textContent = fmt(vv[2]);
+      document.getElementById("wa-"+p.id).href = "https://wa.me/"+WA+"?text="+encodeURIComponent("Halo min, mau order "+p.name+" - "+vv[1]+" ("+fmt(vv[2])+")");
+      document.getElementById("qr-"+p.id).setAttribute("data-info", p.name+" ("+vv[1]+") - "+fmt(vv[2]));
+    }
+
+    function bukaQris(btn){
+      document.getElementById("qris-desc").textContent = "Pembayaran: " + btn.getAttribute("data-info");
+      document.getElementById("qris-modal").classList.add("active");
+    }
+
+    function tutupQris(){
+      document.getElementById("qris-modal").classList.remove("active");
+    }
+
+    function cariProduk(){
+      var q = document.getElementById("search-input").value.toLowerCase();
+      var cards = document.querySelectorAll(".card");
+      for(var i=0;i<cards.length;i++){
+        cards[i].style.display = cards[i].getAttribute("data-name").indexOf(q) !== -1 ? "flex" : "none";
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
