@@ -254,39 +254,17 @@
 <body>
   <div id="vanta-bg"></div>
 
-  <!-- Layar Login Username + Password -->
-  <div class="login-overlay" id="login-overlay">
-    <div class="login-card">
-      <h2>Login <span>KYSTY</span></h2>
-      <p>Masukkan username dan password untuk masuk ke katalog resmi KYSTY Store.</p>
-      <div class="login-tabs">
-        <button type="button" class="login-tab active" id="tab-login" onclick="setLoginMode('login')">Masuk</button>
-        <button type="button" class="login-tab" id="tab-daftar" onclick="setLoginMode('daftar')">Daftar</button>
-      </div>
-      <div id="login-err" class="login-err"></div>
-      <input type="text" id="login-user" placeholder="Username..." autocomplete="username">
-      <div class="pw-wrap">
-        <input type="password" id="login-pw" placeholder="Password..." autocomplete="current-password" onkeydown="if(event.key==='Enter')prosesAuth()">
-        <button type="button" class="pw-toggle" onclick="togglePw()" title="Lihat password">&#128065;</button>
-      </div>
-      <button type="button" class="btn-login-submit" id="btn-auth-submit" onclick="prosesAuth()">Masuk ke Katalog</button>
-      <p class="login-hint">Belum punya akun? Klik tab <b>Daftar</b> atau langsung isi username &amp; password apa saja untuk buat akun.</p>
-    </div>
-  </div>
-
   <!-- Header Atas -->
   <nav class="topbar">
     <div class="topbar-brand">KYSTY</div>
     <div class="topbar-right">
       <span class="status-online">ONLINE</span>
-      <button type="button" class="btn-logout" onclick="keluarStore()">Keluar</button>
     </div>
   </nav>
 
   <div class="container">
     <header>
       <div class="brand-badge">KYSTY OFFICIAL STORE</div>
-      <div class="user-greeting">Halo, <strong id="user-display">Pengunjung</strong></div>
       <h1>Katalog Produk <span>Terlengkap</span></h1>
       <p>Semua produk <strong>Ready &amp; Open</strong> (Support Android)! Bayar via QRIS &amp; order cepat via WhatsApp.</p>
       <div class="channel-btn-wrap">
@@ -367,4 +345,33 @@
         </div>
       </div>
 
-      <div class="card" data-name="kysty 
+      <div class="card" data-name="kysty v1 (no root)">
+        <div class="brand-box grad-1">
+          <span class="platform-tag">ANDROID</span>
+          <span class="promo-tag">&#128293; PROMO</span>
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">KYSTY V1</div>
+        </div>
+        <h3>Kysty V1 (No Root)</h3>
+        <div class="meta-row">
+          <span>Terjual 142</span>
+          <span class="stock-ready">Ready</span>
+        </div>
+        <div class="variant-single"><div class="variant-badge-permanent">Permanen</div></div>
+        <div class="price-box">
+          <span class="price-old">Rp 80.000</span><span class="price-current" id="price-kysty-v1">Rp 35.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-kysty-v1" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20Kysty%20V1%20(No%20Root)%20-%20Permanen%20(Rp%2035.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-kysty-v1" class="btn btn-qris" data-info="Kysty V1 (No Root) (Permanen) - Rp 35.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="silent cheats ff (no root)">
+        <div class="brand-box grad-7">
+          <span class="platform-tag">ANDROID</span>
+          
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">SILENT CHEATS</div>
+        </div>
+        <h3>Silent Cheats FF (No
