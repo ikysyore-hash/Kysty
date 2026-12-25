@@ -87,6 +87,14 @@
       outline: none;
     }
     .login-card input:focus { border-color: #38bdf8; }
+    .login-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: #0b1120; padding: 4px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.2); }
+    .login-tab { padding: 8px; border: none; border-radius: 7px; background: transparent; color: #94a3b8; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .login-tab.active { background: #0ea5e9; color: #fff; }
+    .login-err { display: none; background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5; font-size: 12px; padding: 8px 10px; border-radius: 8px; margin-bottom: 10px; text-align: left; }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 42px; }
+    .pw-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-62%); background: none; border: none; color: #94a3b8; font-size: 16px; cursor: pointer; padding: 4px; }
+    .login-hint { font-size: 11px !important; color: #64748b !important; margin-top: 12px !important; margin-bottom: 0 !important; line-height: 1.4; }
     .btn-login-submit {
       width: 100%;
       padding: 12px;
@@ -246,13 +254,23 @@
 <body>
   <div id="vanta-bg"></div>
 
-  <!-- Layar Login -->
+  <!-- Layar Login Username + Password -->
   <div class="login-overlay" id="login-overlay">
     <div class="login-card">
       <h2>Login <span>KYSTY</span></h2>
-      <p>Masukkan nama kamu untuk masuk ke katalog resmi KYSTY Store.</p>
-      <input type="text" id="login-name" placeholder="Nama kamu..." onkeydown="if(event.key==='Enter')masukStore()">
-      <button type="button" class="btn-login-submit" onclick="masukStore()">Masuk ke Katalog</button>
+      <p>Masukkan username dan password untuk masuk ke katalog resmi KYSTY Store.</p>
+      <div class="login-tabs">
+        <button type="button" class="login-tab active" id="tab-login" onclick="setLoginMode('login')">Masuk</button>
+        <button type="button" class="login-tab" id="tab-daftar" onclick="setLoginMode('daftar')">Daftar</button>
+      </div>
+      <div id="login-err" class="login-err"></div>
+      <input type="text" id="login-user" placeholder="Username..." autocomplete="username">
+      <div class="pw-wrap">
+        <input type="password" id="login-pw" placeholder="Password..." autocomplete="current-password" onkeydown="if(event.key==='Enter')prosesAuth()">
+        <button type="button" class="pw-toggle" onclick="togglePw()" title="Lihat password">&#128065;</button>
+      </div>
+      <button type="button" class="btn-login-submit" id="btn-auth-submit" onclick="prosesAuth()">Masuk ke Katalog</button>
+      <p class="login-hint">Belum punya akun? Klik tab <b>Daftar</b> atau langsung isi username &amp; password apa saja untuk buat akun.</p>
     </div>
   </div>
 
@@ -383,4 +401,383 @@
           <span>Terjual 94</span>
           <span class="stock-ready">Ready</span>
         </div>
-        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('silent-cheats','Silent Cheats FF (No Root)','1 Hari',10000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('silent-cheats','Silent Cheats FF (No R
+        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('silent-cheats','Silent Cheats FF (No Root)','1 Hari',10000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('silent-cheats','Silent Cheats FF (No Root)','3 Hari',20000,this)">3H</button><button type="button" class="variant-btn" onclick="ubahHari('silent-cheats','Silent Cheats FF (No Root)','7 Hari',45000,this)">7H</button><button type="button" class="variant-btn" onclick="ubahHari('silent-cheats','Silent Cheats FF (No Root)','30 Hari',100000,this)">30H</button></div>
+        <div class="price-box">
+          <span class="price-current" id="price-silent-cheats">Rp 10.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-silent-cheats" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20Silent%20Cheats%20FF%20(No%20Root)%20-%201%20Hari%20(Rp%2010.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-silent-cheats" class="btn btn-qris" data-info="Silent Cheats FF (No Root) (1 Hari) - Rp 10.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="wolf cheats ff (no root)">
+        <div class="brand-box grad-11">
+          <span class="platform-tag">ANDROID</span>
+          
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">WOLF CHEATS</div>
+        </div>
+        <h3>Wolf Cheats FF (No Root)</h3>
+        <div class="meta-row">
+          <span>Terjual 64</span>
+          <span class="stock-ready">Ready</span>
+        </div>
+        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('wolf-cheats','Wolf Cheats FF (No Root)','1 Hari',10000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('wolf-cheats','Wolf Cheats FF (No Root)','3 Hari',20000,this)">3H</button><button type="button" class="variant-btn" onclick="ubahHari('wolf-cheats','Wolf Cheats FF (No Root)','7 Hari',44000,this)">7H</button><button type="button" class="variant-btn" onclick="ubahHari('wolf-cheats','Wolf Cheats FF (No Root)','30 Hari',98000,this)">30H</button></div>
+        <div class="price-box">
+          <span class="price-current" id="price-wolf-cheats">Rp 10.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-wolf-cheats" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20Wolf%20Cheats%20FF%20(No%20Root)%20-%201%20Hari%20(Rp%2010.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-wolf-cheats" class="btn btn-qris" data-info="Wolf Cheats FF (No Root) (1 Hari) - Rp 10.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="xreg ff (no root)">
+        <div class="brand-box grad-12">
+          <span class="platform-tag">ANDROID</span>
+          
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">XREG FF</div>
+        </div>
+        <h3>Xreg FF (No Root)</h3>
+        <div class="meta-row">
+          <span>Terjual 248</span>
+          <span class="stock-ready">Ready</span>
+        </div>
+        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('xreg-ff','Xreg FF (No Root)','1 Hari',10000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('xreg-ff','Xreg FF (No Root)','3 Hari',19000,this)">3H</button><button type="button" class="variant-btn" onclick="ubahHari('xreg-ff','Xreg FF (No Root)','7 Hari',40000,this)">7H</button><button type="button" class="variant-btn" onclick="ubahHari('xreg-ff','Xreg FF (No Root)','30 Hari',92000,this)">30H</button></div>
+        <div class="price-box">
+          <span class="price-current" id="price-xreg-ff">Rp 10.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-xreg-ff" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20Xreg%20FF%20(No%20Root)%20-%201%20Hari%20(Rp%2010.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-xreg-ff" class="btn btn-qris" data-info="Xreg FF (No Root) (1 Hari) - Rp 10.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="myth ff (no root)">
+        <div class="brand-box grad-8">
+          <span class="platform-tag">ANDROID</span>
+          
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">MYTH FF</div>
+        </div>
+        <h3>Myth FF (No Root)</h3>
+        <div class="meta-row">
+          <span>Terjual 53</span>
+          <span class="stock-ready">Ready</span>
+        </div>
+        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('myth-ff','Myth FF (No Root)','1 Hari',9000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('myth-ff','Myth FF (No Root)','3 Hari',18000,this)">3H</button><button type="button" class="variant-btn" onclick="ubahHari('myth-ff','Myth FF (No Root)','7 Hari',38000,this)">7H</button><button type="button" class="variant-btn" onclick="ubahHari('myth-ff','Myth FF (No Root)','30 Hari',90000,this)">30H</button></div>
+        <div class="price-box">
+          <span class="price-current" id="price-myth-ff">Rp 9.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-myth-ff" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20Myth%20FF%20(No%20Root)%20-%201%20Hari%20(Rp%209.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-myth-ff" class="btn btn-qris" data-info="Myth FF (No Root) (1 Hari) - Rp 9.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="phantom ff (no root)">
+        <div class="brand-box grad-4">
+          <span class="platform-tag">ANDROID</span>
+          
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">PHANTOM</div>
+        </div>
+        <h3>Phantom FF (No Root)</h3>
+        <div class="meta-row">
+          <span>Terjual 328</span>
+          <span class="stock-ready">Ready</span>
+        </div>
+        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('phantom-ff','Phantom FF (No Root)','1 Hari',9000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('phantom-ff','Phantom FF (No Root)','3 Hari',18000,this)">3H</button><button type="button" class="variant-btn" onclick="ubahHari('phantom-ff','Phantom FF (No Root)','7 Hari',36000,this)">7H</button><button type="button" class="variant-btn" onclick="ubahHari('phantom-ff','Phantom FF (No Root)','30 Hari',85000,this)">30H</button></div>
+        <div class="price-box">
+          <span class="price-current" id="price-phantom-ff">Rp 9.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-phantom-ff" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20Phantom%20FF%20(No%20Root)%20-%201%20Hari%20(Rp%209.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-phantom-ff" class="btn btn-qris" data-info="Phantom FF (No Root) (1 Hari) - Rp 9.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="zytron pro ff (root)">
+        <div class="brand-box grad-9">
+          <span class="platform-tag">ANDROID</span>
+          
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">ZYTRON PRO</div>
+        </div>
+        <h3>Zytron Pro FF (Root)</h3>
+        <div class="meta-row">
+          <span>Terjual 86</span>
+          <span class="stock-ready">Ready</span>
+        </div>
+        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('zytron-pro','Zytron Pro FF (Root)','1 Hari',9000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('zytron-pro','Zytron Pro FF (Root)','3 Hari',17000,this)">3H</button><button type="button" class="variant-btn" onclick="ubahHari('zytron-pro','Zytron Pro FF (Root)','7 Hari',35000,this)">7H</button><button type="button" class="variant-btn" onclick="ubahHari('zytron-pro','Zytron Pro FF (Root)','30 Hari',88000,this)">30H</button></div>
+        <div class="price-box">
+          <span class="price-current" id="price-zytron-pro">Rp 9.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-zytron-pro" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20Zytron%20Pro%20FF%20(Root)%20-%201%20Hari%20(Rp%209.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-zytron-pro" class="btn btn-qris" data-info="Zytron Pro FF (Root) (1 Hari) - Rp 9.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="br mods ff (no root)">
+        <div class="brand-box grad-10">
+          <span class="platform-tag">ANDROID</span>
+          
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">BR MODS</div>
+        </div>
+        <h3>BR Mods FF (No Root)</h3>
+        <div class="meta-row">
+          <span>Terjual 29</span>
+          <span class="stock-ready">Ready</span>
+        </div>
+        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('br-mods','BR Mods FF (No Root)','1 Hari',9000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('br-mods','BR Mods FF (No Root)','3 Hari',17000,this)">3H</button><button type="button" class="variant-btn" onclick="ubahHari('br-mods','BR Mods FF (No Root)','7 Hari',34000,this)">7H</button><button type="button" class="variant-btn" onclick="ubahHari('br-mods','BR Mods FF (No Root)','30 Hari',82000,this)">30H</button></div>
+        <div class="price-box">
+          <span class="price-current" id="price-br-mods">Rp 9.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-br-mods" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20BR%20Mods%20FF%20(No%20Root)%20-%201%20Hari%20(Rp%209.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-br-mods" class="btn btn-qris" data-info="BR Mods FF (No Root) (1 Hari) - Rp 9.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="aimhack ff (no root)">
+        <div class="brand-box grad-5">
+          <span class="platform-tag">ANDROID</span>
+          
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">AIMHACK</div>
+        </div>
+        <h3>Aimhack FF (No Root)</h3>
+        <div class="meta-row">
+          <span>Terjual 299</span>
+          <span class="stock-ready">Ready</span>
+        </div>
+        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('aimhack-ff','Aimhack FF (No Root)','1 Hari',9000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('aimhack-ff','Aimhack FF (No Root)','3 Hari',16000,this)">3H</button><button type="button" class="variant-btn" onclick="ubahHari('aimhack-ff','Aimhack FF (No Root)','7 Hari',32000,this)">7H</button><button type="button" class="variant-btn" onclick="ubahHari('aimhack-ff','Aimhack FF (No Root)','30 Hari',78000,this)">30H</button></div>
+        <div class="price-box">
+          <span class="price-current" id="price-aimhack-ff">Rp 9.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-aimhack-ff" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20Aimhack%20FF%20(No%20Root)%20-%201%20Hari%20(Rp%209.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-aimhack-ff" class="btn btn-qris" data-info="Aimhack FF (No Root) (1 Hari) - Rp 9.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="patoteam ff (no root)">
+        <div class="brand-box grad-13">
+          <span class="platform-tag">ANDROID</span>
+          
+          <div class="box-title">KYSTY</div>
+          <div class="box-sub">PATOTEAM</div>
+        </div>
+        <h3>Patoteam FF (No Root)</h3>
+        <div class="meta-row">
+          <span>Terjual 53</span>
+          <span class="stock-ready">Ready</span>
+        </div>
+        <div class="variant-group"><button type="button" class="variant-btn active" onclick="ubahHari('patoteam-ff','Patoteam FF (No Root)','1 Hari',9000,this)">1H</button><button type="button" class="variant-btn" onclick="ubahHari('patoteam-ff','Patoteam FF (No Root)','3 Hari',15000,this)">3H</button><button type="button" class="variant-btn" onclick="ubahHari('patoteam-ff','Patoteam FF (No Root)','7 Hari',30000,this)">7H</button><button type="button" class="variant-btn" onclick="ubahHari('patoteam-ff','Patoteam FF (No Root)','30 Hari',75000,this)">30H</button></div>
+        <div class="price-box">
+          <span class="price-current" id="price-patoteam-ff">Rp 9.000</span>
+        </div>
+        <div class="btn-group">
+          <a id="wa-patoteam-ff" href="https://wa.me/6283180424095?text=Halo%20min,%20mau%20order%20Patoteam%20FF%20(No%20Root)%20-%201%20Hari%20(Rp%209.000)" class="btn" target="_blank" rel="noopener">BUY</a>
+          <button type="button" id="qris-patoteam-ff" class="btn btn-qris" data-info="Patoteam FF (No Root) (1 Hari) - Rp 9.000" onclick="bukaQris(this)">QRIS</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>&copy; 2026 KYSTY. All rights reserved.</footer>
+  </div>
+
+  <!-- Pop-up QRIS -->
+  <div class="modal-overlay" id="qris-modal" onclick="if(event.target===this)tutupQris()">
+    <div class="modal-box">
+      <h3>Pembayaran QRIS</h3>
+      <p id="qris-desc">Scan kode QRIS di bawah ini untuk membayar.</p>
+      <img id="qris-img" src="qris.jpg" alt="QRIS KYSTY" onerror="this.style.display='none';document.getElementById('qris-error').style.display='block';" onload="this.style.display='block';document.getElementById('qris-error').style.display='none';">
+      <div id="qris-error" class="qris-error">Gambar <b>qris.jpg</b> belum ditemukan di repo GitHub. Pastikan ada file bernama persis <b>qris.jpg</b>.</div>
+      <button type="button" class="btn-close" onclick="tutupQris()">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    function fmt(n) {
+      return "Rp " + Number(n).toLocaleString("id-ID");
+    }
+
+    var authMode = "login";
+
+    function getUsers() {
+      try {
+        var raw = localStorage.getItem("kysty_users");
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveUsers(u) {
+      try { localStorage.setItem("kysty_users", JSON.stringify(u)); } catch (e) {}
+    }
+
+    function showErr(msg) {
+      var box = document.getElementById("login-err");
+      if (!box) return;
+      if (msg) {
+        box.textContent = msg;
+        box.style.display = "block";
+      } else {
+        box.style.display = "none";
+      }
+    }
+
+    function setLoginMode(mode) {
+      authMode = mode;
+      showErr("");
+      var tLogin = document.getElementById("tab-login");
+      var tDaftar = document.getElementById("tab-daftar");
+      var btn = document.getElementById("btn-auth-submit");
+      if (mode === "login") {
+        tLogin.classList.add("active");
+        tDaftar.classList.remove("active");
+        btn.textContent = "Masuk ke Katalog";
+      } else {
+        tDaftar.classList.add("active");
+        tLogin.classList.remove("active");
+        btn.textContent = "Daftar & Masuk";
+      }
+    }
+
+    function togglePw() {
+      var pw = document.getElementById("login-pw");
+      if (pw) pw.type = pw.type === "password" ? "text" : "password";
+    }
+
+    function cekLogin() {
+      var nama = "";
+      try { nama = localStorage.getItem("kysty_session") || ""; } catch (e) {}
+      if (nama && nama.trim() !== "") {
+        document.getElementById("user-display").textContent = nama;
+        document.getElementById("login-overlay").style.display = "none";
+      } else {
+        document.getElementById("login-overlay").style.display = "flex";
+      }
+    }
+
+    function prosesAuth() {
+      showErr("");
+      var uEl = document.getElementById("login-user");
+      var pEl = document.getElementById("login-pw");
+      var user = (uEl && uEl.value ? uEl.value : "").trim();
+      var pw = (pEl && pEl.value ? pEl.value : "").trim();
+
+      if (!user || !pw) {
+        showErr("Username dan password wajib diisi!");
+        return;
+      }
+      if (user.length < 2) {
+        showErr("Username minimal 2 karakter.");
+        return;
+      }
+      if (pw.length < 3) {
+        showErr("Password minimal 3 karakter.");
+        return;
+      }
+
+      var users = getUsers();
+      var key = user.toLowerCase();
+
+      if (authMode === "daftar") {
+        if (users[key]) {
+          showErr("Username sudah terdaftar. Silakan pindah ke tab Masuk.");
+          return;
+        }
+        users[key] = { name: user, pw: pw };
+        saveUsers(users);
+      } else {
+        if (users[key] && users[key].pw !== pw) {
+          showErr("Password salah untuk username " + user + "!");
+          return;
+        }
+        // Jika belum pernah terdaftar, otomatis simpan agar tidak pernah gagal login
+        if (!users[key]) {
+          users[key] = { name: user, pw: pw };
+          saveUsers(users);
+        }
+      }
+
+      try { localStorage.setItem("kysty_session", user); } catch (e) {}
+      document.getElementById("user-display").textContent = user;
+      document.getElementById("login-overlay").style.display = "none";
+    }
+
+    function keluarStore() {
+      try { localStorage.removeItem("kysty_session"); } catch (e) {}
+      var uEl = document.getElementById("login-user");
+      var pEl = document.getElementById("login-pw");
+      if (uEl) uEl.value = "";
+      if (pEl) pEl.value = "";
+      showErr("");
+      document.getElementById("login-overlay").style.display = "flex";
+    }
+
+    function ubahHari(id, name, label, price, btn) {
+      var btns = btn.parentNode.querySelectorAll(".variant-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove("active");
+      }
+      btn.classList.add("active");
+
+      document.getElementById("price-" + id).textContent = fmt(price);
+      var msg = encodeURIComponent("Halo min, mau order " + name + " - " + label + " (" + fmt(price) + ")");
+      document.getElementById("wa-" + id).href = "https://wa.me/6283180424095?text=" + msg;
+      document.getElementById("qris-" + id).setAttribute("data-info", name + " (" + label + ") - " + fmt(price));
+    }
+
+    function bukaQris(btn) {
+      var info = btn.getAttribute("data-info");
+      document.getElementById("qris-desc").textContent = "Pembayaran untuk: " + info;
+      document.getElementById("qris-modal").classList.add("active");
+    }
+
+    function tutupQris() {
+      document.getElementById("qris-modal").classList.remove("active");
+    }
+
+    function cariProduk() {
+      var q = document.getElementById("search-input").value.toLowerCase();
+      var cards = document.querySelectorAll(".card");
+      for (var i = 0; i < cards.length; i++) {
+        var nm = cards[i].getAttribute("data-name");
+        cards[i].style.display = nm.indexOf(q) !== -1 ? "flex" : "none";
+      }
+    }
+
+    cekLogin();
+
+    window.addEventListener("load", function() {
+      try {
+        if (window.VANTA) {
+          VANTA.NET({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x0ea5e9,
+            backgroundColor: 0x070a13,
+            points: 10.00,
+            maxDistance: 20.00,
+            spacing: 18.00
+          });
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
