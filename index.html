@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYSTY — Official Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Three.js & Vanta.js (Background Animasi) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+  <!-- Rough Notation (Efek Highlight/Garis Bawah Teks) -->
+  <script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #070a13;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background Vanta.js */
+    #vanta-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    header {
+      background: rgba(11, 16, 30, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-online {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Card Style */
+    .card {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Login Section */
+    .login-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .login-sub {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(2, 6, 23, 0.7);
+      color: #f8fafc;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: #38bdf8;
+    }
+
+    .error-msg {
+      color: #f87171;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px;
+      margin-top: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Catalog Card */
+    .catalog-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .catalog-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .product-card {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .product-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .product-img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid #a855f7;
+      margin: 0 auto 14px;
+      display: block;
+      background: #1e1b4b;
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .product-stats {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    .product-stats span strong {
+      color: #4ade80;
+    }
+
+    /* Order / Duration Selection */
+    .order-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .order-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #a855f7;
+    }
+
+    .order-top h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .step-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .duration-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .duration-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(2, 6, 23, 0.55);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .duration-item.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .duration-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      position: relative;
+    }
+
+    .duration-item.active .radio-dot {
+      border-color: #38bdf8;
+    }
+
+    .duration-item.active .radio-dot::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      color: #38bdf8;
+      font-size: 0.92rem;
+    }
+
+    /* QRIS Section */
+    .qris-box {
+      background: #fff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .qris-box img {
+      width: 100%;
+      max-width: 270px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .qris-summary {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .qris-summary strong {
+      color: #38bdf8;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #64748b;
+      padding: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="vanta-bg"></div>
+
+  <div class="app-wrapper">
+    <header>
+      <div class="brand">KYSTY</div>
+      <div class="nav-right">
+        <span class="badge-online">ONLINE</span>
+        <button id="logoutBtn" class="btn-logout hidden" onclick="logout()">Keluar</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 1. HALAMAN LOGIN -->
+      <section id="loginSection" class="card">
+        <h1 class="login-title">Masuk ke <span id="roughLogin">KYSTY</span></h1>
+        <p class="login-sub">Silakan login untuk mengakses katalog resmi.</p>
+
+        <div class="form-group">
+          <label for="loginUsername">Username (Min. 5 huruf)</label>
+          <input type="text" id="loginUsername" placeholder="Masukkan username..." />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password (Min. 5 huruf)</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan password..." />
+        </div>
+
+        <div id="loginError" class="error-msg"></div>
+        <button class="btn-primary" onclick="handleLogin()">LOGIN SEKARANG</button>
+      </section>
+
+      <!-- 2. HALAMAN KATALOG (1 PRODUK) -->
+      <section id="catalogSection" class="card hidden">
+        <div class="catalog-header">
+          <h2>Katalog <span id="roughCatalog">KYSTY</span></h2>
+          <p style="font-size:0.82rem; color:#94a3b8;">Halo, <strong id="displayUser" style="color:#38bdf8;"></strong></p>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge">ANDROID / NO ROOT</span>
+          <!-- Pastikan nama file gambar sama: drip.jpg -->
+          <img src="drip.jpg" alt="DRIP CLIENT" class="product-img" onerror="this.src='https://via.placeholder.com/140/581c87/ffffff?text=DRIP+CLIENT'" />
+          <div class="product-title">DRIP CLIENT</div>
+          <div class="product-stats">
+            <span>Terjual: <strong style="color:#f8fafc;">624</strong></span>
+            <span>Stok: <strong>Tersedia</strong></span>
+          </div>
+          <button class="btn-primary" onclick="showOrder()">BUY NOW</button>
+        </div>
+      </section>
+
+      <!-- 3. HALAMAN PILIH DURASI -->
+      <section id="orderSection" class="card hidden">
+        <div class="order-top">
+          <img src="drip.jpg" alt="Drip Client" class="order-thumb" onerror="this.src='https://via.placeholder.com/60/581c87/ffffff?text=DRIP'" />
+          <div>
+            <h3>DRIP CLIENT CRACK NO ROOT</h3>
+            <p style="font-size:0.75rem; color:#94a3b8;">Official by KYSTY</p>
+          </div>
+        </div>
+
+        <div class="step-label">1. PILIH DURASI / PAKET</div>
+        <div class="duration-list" id="durationList">
+          <div class="duration-item active" data-duration="1 DAY" data-price="10.000" onclick="selectDuration(this)">
+            <div class="duration-left"><span class="radio-dot"></span> 1 DAY</div>
+            <span class="price-tag">Rp 10K</span>
+          </div>
+          <div class="duration-item" data-duration="2 DAY" data-price="16.000" onclick="selectDuration(this)">
+            <div class="duration-left"><span class="radio-dot"></span> 2 DAY</div>
+            <span class="price-tag">Rp 16K</span>
+          </div>
+          <div class="duration-item" data-duration="7 DAY" data-price="50.000" onclick="selectDuration(this)">
+            <div class="duration-left"><span class="radio-dot"></span> 7 DAY</div>
+            <span class="price-tag">Rp 50K</span>
+          </div>
+          <div class="duration-item" data-duration="1 MONTH" data-price="150.000" onclick="selectDuration(this)">
+            <div class="duration-left"><span class="radio-dot"></span> 1 MONTH</div>
+            <span class="price-tag">Rp 150K</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="buyerNote">Catatan / ID (Opsional)</label>
+          <input type="text" id="buyerNote" placeholder="Contoh: Nickname / perangkat..." />
+        </div>
+
+        <button class="btn-primary" onclick="showPayment()">ORDER SEKARANG</button>
+        <button class="btn-secondary" onclick="showCatalog()">← Kembali ke Katalog</button>
+      </section>
+
+      <!-- 4. HALAMAN PEMBAYARAN QRIS -->
+      <section id="paymentSection" class="card hidden">
+        <div class="catalog-header" style="margin-bottom:14px;">
+          <h2>Pembayaran <span id="roughPay">QRIS</span></h2>
+          <p style="font-size:0.78rem; color:#94a3b8;">Scan QRIS di bawah sesuai nominal transfer.</p>
+        </div>
+
+        <div class="qris-box">
+          <!-- Pastikan nama file gambar sama: qris.jpg -->
+          <img src="qris.jpg" alt="QRIS kiwKECE" onerror="this.alt='Upload file qris.jpg ke repository GitHub kamu!'" />
+          <div style="font-size:0.78rem; font-weight:700;">kiwKECE — DANA BISNIS</div>
+        </div>
+
+        <div class="qris-summary">
+          <div>Produk: <strong>DRIP CLIENT</strong></div>
+          <div>Paket: <strong id="sumDuration">1 DAY</strong></div>
+          <div>Total Bayar: <strong id="sumPrice">Rp 10.000</strong></div>
+          <div>Akun Pembeli: <strong id="sumUser">-</strong></div>
+        </div>
+
+        <button class="btn-primary" onclick="sendToWhatsApp()">✅ SAYA SUDAH TRANSFER (CHAT WA)</button>
+        <button class="btn-secondary" onclick="showOrder()">← Ubah Paket</button>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 KYSTY. Pastikan nominal transfer sudah sesuai sebelum konfirmasi.
+    </footer>
+  </div>
+
+  <script>
+    // Inisialisasi Vanta.js Background
+    VANTA.NET({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x7c3aed,
+      backgroundColor: 0x070a13,
+      points: 9.00,
+      maxDistance: 21.00,
+      spacing: 17.00
+    });
+
+    // Inisialisasi Rough Notation
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.RoughNotation) {
+        const { annotate } = RoughNotation;
+        const a1 = annotate(document.querySelector('#roughLogin'), { type: 'underline', color: '#38bdf8', strokeWidth: 3 });
+        a1.show();
+      }
+      const savedUser = localStorage.getItem('kysty_user');
+      if (savedUser) {
+        currentUser = savedUser;
+        document.getElementById('displayUser').textContent = currentUser;
+        showCatalog();
+      }
+    });
+
+    let currentUser = '';
+    let selectedDuration = '1 DAY';
+    let selectedPrice = '10.000';
+
+    function hideAll() {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('catalogSection').classList.add('hidden');
+      document.getElementById('orderSection').classList.add('hidden');
+      document.getElementById('paymentSection').classList.add('hidden');
+    }
+
+    function handleLogin() {
+      const user = document.getElementById('loginUsername').value.trim();
+      const pass = document.getElementById('loginPassword').value.trim();
+      const err = document.getElementById('loginError');
+
+      if (user.length < 5) {
+        err.textContent = 'Username minimal 5 huruf!';
+        return;
+      }
+      if (pass.length < 5) {
+        err.textContent = 'Password minimal 5 huruf!';
+        return;
+      }
+
+      err.textContent = '';
+      currentUser = user;
+      localStorage.setItem('kysty_user', user);
+      document.getElementById('displayUser').textContent = user;
+      showCatalog();
+    }
+
+    function logout() {
+      localStorage.removeItem('kysty_user');
+      currentUser = '';
+      document.getElementById('logoutBtn').classList.add('hidden');
+      hideAll();
+      document.getElementById('loginSection').classList.remove('hidden');
+    }
+
+    function showCatalog() {
+      hideAll();
+      document.getElementById('catalogSection').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      if (window.RoughNotation) {
+        const a2 = RoughNotation.annotate(document.querySelector('#roughCatalog'), { type: 'highlight', color: 'rgba(124, 58, 237, 0.35)' });
+        a2.show();
+      }
+    }
+
+    function showOrder() {
+      hideAll();
+      document.getElementById('orderSection').classList.remove('hidden');
+    }
+
+    function selectDuration(el) {
+      document.querySelectorAll('.duration-item').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+      selectedDuration = el.getAttribute('data-duration');
+      selectedPrice = el.getAttribute('data-price');
+    }
+
+    function showPayment() {
+      hideAll();
+      document.getElementById('sumDuration').textContent = selectedDuration;
+      document.getElementById('sumPrice').textContent = 'Rp ' + selectedPrice;
+      document.getElementById('sumUser').textContent = currentUser;
+      document.getElementById('paymentSection').classList.remove('hidden');
+      if (window.RoughNotation) {
+        const a3 = RoughNotation.annotate(document.querySelector('#roughPay'), { type: 'box', color: '#38bdf8', strokeWidth: 2 });
+        a3.show();
+      }
+    }
+
+    function sendToWhatsApp() {
+      const note = document.getElementById('buyerNote').value.trim() || '-';
+      const waNumber = '6283180424095';
+      const message =
+        `Halo Admin KYSTY! Saya sudah melakukan pembayaran via QRIS.\n\n` +
+        `*DETAIL PESANAN*\n` +
+        `• Username Web: ${currentUser}\n` +
+        `• Produk: DRIP CLIENT\n` +
+        `• Durasi: ${selectedDuration}\n` +
+        `• Total: Rp ${selectedPrice}\n` +
+        `• Catatan: ${note}\n\n` +
+        `Mohon segera diproses ya min, bukti transfer saya kirim di chat ini. Terima kasih!`;
+
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
