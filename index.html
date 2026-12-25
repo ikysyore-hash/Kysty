@@ -259,6 +259,10 @@
     <div class="login-card">
       <h2>Login <span>KYSTY</span></h2>
       <p>Masukkan username dan password untuk masuk ke katalog resmi KYSTY Store.</p>
+      <div class="login-tabs">
+        <button type="button" class="login-tab active" id="tab-login" onclick="setLoginMode('login')">Masuk</button>
+        <button type="button" class="login-tab" id="tab-daftar" onclick="setLoginMode('daftar')">Daftar</button>
+      </div>
       <div id="login-err" class="login-err"></div>
       <input type="text" id="login-user" placeholder="Username..." autocomplete="username">
       <div class="pw-wrap">
@@ -266,6 +270,7 @@
         <button type="button" class="pw-toggle" onclick="togglePw()" title="Lihat password">&#128065;</button>
       </div>
       <button type="button" class="btn-login-submit" id="btn-auth-submit" onclick="prosesAuth()">Masuk ke Katalog</button>
+      <p class="login-hint">Belum punya akun? Klik tab <b>Daftar</b> atau langsung isi username &amp; password apa saja untuk buat akun.</p>
     </div>
   </div>
 
@@ -362,14 +367,4 @@
         </div>
       </div>
 
-      <div class="card" data-name="kysty v1 (no root)">
-        <div class="brand-box grad-1">
-          <span class="platform-tag">ANDROID</span>
-          <span class="promo-tag">&#128293; PROMO</span>
-          <div class="box-title">KYSTY</div>
-          <div class="box-sub">KYSTY V1</div>
-        </div>
-        <h3>Kysty V1 (No Root)</h3>
-        <div class="meta-row">
-          <span>Terjual 142</span>
-          <span class="stock-ready">Ready</s
+      <div class="card" data-name="kysty 
