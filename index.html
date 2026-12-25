@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KYSTY — Official Store</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYSTY - Official Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Three.js & Vanta.js (Background Animasi) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
 
-  <!-- Rough Notation (Efek Highlight/Garis Bawah Teks) -->
+  <!-- Rough Notation -->
   <script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js"></script>
 
   <style>
@@ -30,619 +30,745 @@
       overflow-x: hidden;
     }
 
-    /* Background Vanta.js */
     #vanta-bg {
       position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .app-wrapper {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Navbar */
-    header {
-      background: rgba(11, 16, 30, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
       top: 0;
-      z-index: 10;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
     }
 
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      background: linear-gradient(90deg, #38bdf8, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .badge-online {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.05em;
-    }
-
-    .btn-logout {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Container */
     .container {
-      width: 100%;
-      max-width: 460px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 16px 40px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      padding: 36px 18px 70px;
     }
 
-    /* Card Style */
-    .card {
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Login Section */
-    .login-title {
-      font-size: 1.5rem;
-      font-weight: 800;
+    header {
       text-align: center;
-      margin-bottom: 6px;
+      margin-bottom: 30px;
     }
 
-    .login-sub {
-      font-size: 0.85rem;
-      color: #94a3b8;
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(2, 6, 23, 0.7);
-      color: #f8fafc;
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .form-group input:focus {
-      border-color: #38bdf8;
-    }
-
-    .error-msg {
-      color: #f87171;
-      font-size: 0.8rem;
-      margin-top: 6px;
-      margin-bottom: 12px;
-      text-align: center;
-      min-height: 18px;
-    }
-
-    /* Buttons */
-    .btn-primary {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(90deg, #7c3aed, #06b6d4);
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.93;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 11px;
-      margin-top: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    /* Catalog Card */
-    .catalog-header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .catalog-header h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .product-card {
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .product-badge {
+    .brand-badge {
       display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #38bdf8;
       background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 10px;
-      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 99px;
       margin-bottom: 12px;
+      letter-spacing: 0.8px;
     }
 
-    .product-img {
-      width: 140px;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 2px solid #a855f7;
-      margin: 0 auto 14px;
-      display: block;
-      background: #1e1b4b;
-    }
-
-    .product-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .product-stats {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      font-size: 0.82rem;
-      color: #94a3b8;
-      margin-bottom: 16px;
-    }
-
-    .product-stats span strong {
-      color: #4ade80;
-    }
-
-    /* Order / Duration Selection */
-    .order-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .order-thumb {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid #a855f7;
-    }
-
-    .order-top h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #38bdf8;
-    }
-
-    .step-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #94a3b8;
+    header h1 {
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
       margin-bottom: 10px;
-      letter-spacing: 0.05em;
     }
 
-    .duration-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .duration-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      background: rgba(2, 6, 23, 0.55);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .duration-item.active {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.1);
-    }
-
-    .duration-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .radio-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid #64748b;
-      position: relative;
-    }
-
-    .duration-item.active .radio-dot {
-      border-color: #38bdf8;
-    }
-
-    .duration-item.active .radio-dot::after {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      border-radius: 50%;
-      background: #38bdf8;
-    }
-
-    .price-tag {
-      font-weight: 800;
-      color: #38bdf8;
-      font-size: 0.92rem;
-    }
-
-    /* QRIS Section */
-    .qris-box {
-      background: #fff;
-      color: #0f172a;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .qris-box img {
-      width: 100%;
-      max-width: 270px;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto 8px;
-    }
-
-    .qris-summary {
-      background: rgba(2, 6, 23, 0.7);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.85rem;
-      margin-bottom: 16px;
+    header p {
+      color: #94a3b8;
+      font-size: 14px;
+      max-width: 560px;
+      margin: 0 auto;
       line-height: 1.6;
     }
 
-    .qris-summary strong {
+    /* Tombol Klik Link Saluran */
+    .channel-btn-wrap {
+      margin-top: 18px;
+    }
+
+    .channel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(139, 92, 246, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+    }
+
+    .channel-btn:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Search Bar */
+    .search-box {
+      max-width: 520px;
+      margin: 24px auto 30px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Grid Katalog 3 Kolom */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    /* === Efek RGB Border Elegan (Animasi Halus) === */
+    @property --rgb-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes spinRGB {
+      from { --rgb-angle: 0deg; }
+      to { --rgb-angle: 360deg; }
+    }
+
+    .card {
+      position: relative;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      z-index: 1;
+    }
+
+    /* Lapisan border RGB berputar halus */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 19px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--rgb-angle),
+        rgba(56, 189, 248, 0.85),
+        rgba(139, 92, 246, 0.85),
+        rgba(236, 72, 153, 0.75),
+        rgba(16, 185, 129, 0.75),
+        rgba(56, 189, 248, 0.85)
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinRGB 7s linear infinite;
+      opacity: 0.55;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    /* Efek glow lembut di belakang kartu */
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: conic-gradient(
+        from var(--rgb-angle),
+        rgba(56, 189, 248, 0.14),
+        rgba(139, 92, 246, 0.14),
+        rgba(236, 72, 153, 0.10),
+        rgba(16, 185, 129, 0.10),
+        rgba(56, 189, 248, 0.14)
+      );
+      filter: blur(18px);
+      animation: spinRGB 7s linear infinite;
+      opacity: 0.35;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: -2;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.75);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover::after {
+      opacity: 0.75;
+    }
+
+    /* Kotak Nama Otomatis (Pengganti Foto) */
+    .brand-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-box .platform-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-box .promo-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(45deg, #ef4444, #f97316);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      animation: pulsePromo 1.5s infinite;
+    }
+
+    @keyframes pulsePromo {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
+      50% { transform: scale(1.06); box-shadow: 0 0 14px rgba(249, 115, 22, 0.85); }
+    }
+
+    .brand-box .box-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-box .box-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 4px;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    /* Variasi Warna Gradasi Tiap Produk */
+    .grad-1 { background: linear-gradient(135deg, #0ea5e9, #1e1b4b); }
+    .grad-2 { background: linear-gradient(135deg, #8b5cf6, #0f172a); }
+    .grad-3 { background: linear-gradient(135deg, #ef4444, #1e1b4b); }
+    .grad-4 { background: linear-gradient(135deg, #06b6d4, #0f172a); }
+    .grad-5 { background: linear-gradient(135deg, #f97316, #1e1b4b); }
+    .grad-6 { background: linear-gradient(135deg, #ec4899, #0f172a); }
+    .grad-7 { background: linear-gradient(135deg, #10b981, #064e3b); }
+    .grad-8 { background: linear-gradient(135deg, #f59e0b, #451a03); }
+    .grad-9 { background: linear-gradient(135deg, #6366f1, #0f172a); }
+    .grad-10 { background: linear-gradient(135deg, #14b8a6, #1e1b4b); }
+    .grad-11 { background: linear-gradient(135deg, #e11d48, #1e1b4b); }
+    .grad-12 { background: linear-gradient(135deg, #3b82f6, #172554); }
+    .grad-13 { background: linear-gradient(135deg, #a855f7, #1e1b4b); }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #f8fafc;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .stock-ready { color: #22c55e; font-weight: 600; }
+
+    /* Pilihan Varian Durasi */
+    .variant-label {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .variant-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .variant-single {
+      display: flex;
+      margin-bottom: 14px;
+    }
+
+    .variant-btn {
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.75);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .variant-btn:hover {
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .variant-btn.active {
+      background: #0ea5e9;
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(14, 165, 233, 0.45);
+    }
+
+    .variant-badge-permanent {
+      width: 100%;
+      text-align: center;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 8px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       color: #38bdf8;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      min-height: 28px;
+    }
+
+    .price-old {
+      color: #94a3b8;
+      text-decoration: line-through;
+      font-size: 13px;
+    }
+
+    .price-current {
+      color: #22c55e;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: scale(1.02);
+    }
+
+    .btn-qris {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+    }
+
+    .btn-qris:hover {
+      background: rgba(34, 197, 94, 0.28);
+    }
+
+    /* Modal QRIS */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    .modal-box p {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .modal-box img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      background: #fff;
+      padding: 6px;
+    }
+
+    .btn-close {
+      width: 100%;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     footer {
       text-align: center;
-      font-size: 0.75rem;
+      margin-top: 52px;
       color: #64748b;
-      padding: 18px;
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
+
   <div id="vanta-bg"></div>
 
-  <div class="app-wrapper">
+  <div class="container">
     <header>
-      <div class="brand">KYSTY</div>
-      <div class="nav-right">
-        <span class="badge-online">ONLINE</span>
-        <button id="logoutBtn" class="btn-logout hidden" onclick="logout()">Keluar</button>
+      <div class="brand-badge">KYSTY OFFICIAL STORE</div>
+      <h1>Katalog Produk <span id="highlight-text">Terlengkap</span></h1>
+      <p>Semua produk <strong>Ready & Open</strong>! Pembayaran mudah via QRIS & order cepat langsung lewat WhatsApp.</p>
+      <div class="channel-btn-wrap">
+        <!-- GANTI LINK SALURAN KAMU DI SINI -->
+        <a href="https://whatsapp.com/channel/0029VbCbXd8KWEKuO30URz1u" class="channel-btn" target="_blank" rel="noopener">
+          <span>📢</span> Klik Link Saluran
+        </a>
       </div>
     </header>
 
-    <main class="container">
-      <!-- 1. HALAMAN LOGIN -->
-      <section id="loginSection" class="card">
-        <h1 class="login-title">Masuk ke <span id="roughLogin">KYSTY</span></h1>
-        <p class="login-sub">Silakan login untuk mengakses katalog resmi.</p>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Cari nama produk... (contoh: Kysty, Drip, Phantom)">
+    </div>
 
-        <div class="form-group">
-          <label for="loginUsername">Username (Min. 5 huruf)</label>
-          <input type="text" id="loginUsername" placeholder="Masukkan username..." />
-        </div>
-
-        <div class="form-group">
-          <label for="loginPassword">Password (Min. 5 huruf)</label>
-          <input type="password" id="loginPassword" placeholder="Masukkan password..." />
-        </div>
-
-        <div id="loginError" class="error-msg"></div>
-        <button class="btn-primary" onclick="handleLogin()">LOGIN SEKARANG</button>
-      </section>
-
-      <!-- 2. HALAMAN KATALOG (1 PRODUK) -->
-      <section id="catalogSection" class="card hidden">
-        <div class="catalog-header">
-          <h2>Katalog <span id="roughCatalog">KYSTY</span></h2>
-          <p style="font-size:0.82rem; color:#94a3b8;">Halo, <strong id="displayUser" style="color:#38bdf8;"></strong></p>
-        </div>
-
-        <div class="product-card">
-          <span class="product-badge">ANDROID / NO ROOT</span>
-          <!-- Pastikan nama file gambar sama: drip.jpg -->
-          <img src="drip.jpg" alt="DRIP CLIENT" class="product-img" onerror="this.src='https://via.placeholder.com/140/581c87/ffffff?text=DRIP+CLIENT'" />
-          <div class="product-title">DRIP CLIENT</div>
-          <div class="product-stats">
-            <span>Terjual: <strong style="color:#f8fafc;">624</strong></span>
-            <span>Stok: <strong>Tersedia</strong></span>
-          </div>
-          <button class="btn-primary" onclick="showOrder()">BUY NOW</button>
-        </div>
-      </section>
-
-      <!-- 3. HALAMAN PILIH DURASI -->
-      <section id="orderSection" class="card hidden">
-        <div class="order-top">
-          <img src="drip.jpg" alt="Drip Client" class="order-thumb" onerror="this.src='https://via.placeholder.com/60/581c87/ffffff?text=DRIP'" />
-          <div>
-            <h3>DRIP CLIENT CRACK NO ROOT</h3>
-            <p style="font-size:0.75rem; color:#94a3b8;">Official by KYSTY</p>
-          </div>
-        </div>
-
-        <div class="step-label">1. PILIH DURASI / PAKET</div>
-        <div class="duration-list" id="durationList">
-          <div class="duration-item active" data-duration="1 DAY" data-price="10.000" onclick="selectDuration(this)">
-            <div class="duration-left"><span class="radio-dot"></span> 1 DAY</div>
-            <span class="price-tag">Rp 10K</span>
-          </div>
-          <div class="duration-item" data-duration="2 DAY" data-price="16.000" onclick="selectDuration(this)">
-            <div class="duration-left"><span class="radio-dot"></span> 2 DAY</div>
-            <span class="price-tag">Rp 16K</span>
-          </div>
-          <div class="duration-item" data-duration="7 DAY" data-price="50.000" onclick="selectDuration(this)">
-            <div class="duration-left"><span class="radio-dot"></span> 7 DAY</div>
-            <span class="price-tag">Rp 50K</span>
-          </div>
-          <div class="duration-item" data-duration="1 MONTH" data-price="150.000" onclick="selectDuration(this)">
-            <div class="duration-left"><span class="radio-dot"></span> 1 MONTH</div>
-            <span class="price-tag">Rp 150K</span>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="buyerNote">Catatan / ID (Opsional)</label>
-          <input type="text" id="buyerNote" placeholder="Contoh: Nickname / perangkat..." />
-        </div>
-
-        <button class="btn-primary" onclick="showPayment()">ORDER SEKARANG</button>
-        <button class="btn-secondary" onclick="showCatalog()">← Kembali ke Katalog</button>
-      </section>
-
-      <!-- 4. HALAMAN PEMBAYARAN QRIS -->
-      <section id="paymentSection" class="card hidden">
-        <div class="catalog-header" style="margin-bottom:14px;">
-          <h2>Pembayaran <span id="roughPay">QRIS</span></h2>
-          <p style="font-size:0.78rem; color:#94a3b8;">Scan QRIS di bawah sesuai nominal transfer.</p>
-        </div>
-
-        <div class="qris-box">
-          <!-- Pastikan nama file gambar sama: qris.jpg -->
-          <img src="qris.jpg" alt="QRIS kiwKECE" onerror="this.alt='Upload file qris.jpg ke repository GitHub kamu!'" />
-          <div style="font-size:0.78rem; font-weight:700;">kiwKECE — DANA BISNIS</div>
-        </div>
-
-        <div class="qris-summary">
-          <div>Produk: <strong>DRIP CLIENT</strong></div>
-          <div>Paket: <strong id="sumDuration">1 DAY</strong></div>
-          <div>Total Bayar: <strong id="sumPrice">Rp 10.000</strong></div>
-          <div>Akun Pembeli: <strong id="sumUser">-</strong></div>
-        </div>
-
-        <button class="btn-primary" onclick="sendToWhatsApp()">✅ SAYA SUDAH TRANSFER (CHAT WA)</button>
-        <button class="btn-secondary" onclick="showOrder()">← Ubah Paket</button>
-      </section>
-    </main>
+    <main class="catalog-grid" id="catalog-grid"></main>
 
     <footer>
-      © 2026 KYSTY. Pastikan nominal transfer sudah sesuai sebelum konfirmasi.
+      &copy; 2026 KYSTY. All rights reserved.
     </footer>
   </div>
 
+  <!-- Pop-up QRIS -->
+  <div class="modal-overlay" id="qris-modal" onclick="closeQris(event)">
+    <div class="modal-box">
+      <h3>Pembayaran QRIS</h3>
+      <p id="qris-desc">Scan kode QRIS di bawah ini untuk membayar.</p>
+      <img src="qris.jpg" alt="QRIS KYSTY">
+      <button type="button" class="btn-close" onclick="forceCloseQris()">Tutup</button>
+    </div>
+  </div>
+
   <script>
-    // Inisialisasi Vanta.js Background
-    VANTA.NET({
-      el: "#vanta-bg",
-      mouseControls: true,
-      touchControls: true,
-      gyroControls: false,
-      minHeight: 200.00,
-      minWidth: 200.00,
-      scale: 1.00,
-      scaleMobile: 1.00,
-      color: 0x7c3aed,
-      backgroundColor: 0x070a13,
-      points: 9.00,
-      maxDistance: 21.00,
-      spacing: 17.00
+    // === GANTI NOMOR WHATSAPP KAMU DI SINI (format 628...) ===
+    const WA_NUMBER = "6283180424095";
+
+    // Data 13 Produk Final (Tanpa Pinz)
+    const products = [
+      {
+        id: "drip-client",
+        name: "Drip Client (No Root)",
+        sub: "DRIP CLIENT",
+        platform: "ANDROID/iOS",
+        gradient: "grad-2",
+        promo: null,
+        sold: 215,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 12000, old: null },
+          "3 Hari": { price: 24000, old: null },
+          "7 Hari": { price: 50000, old: null },
+          "30 Hari": { price: 115000, old: null }
+        }
+      },
+      {
+        id: "drip-wire",
+        name: "Drip Wire FF (No Root)",
+        sub: "DRIP WIRE",
+        platform: "ANDROID/iOS",
+        gradient: "grad-3",
+        promo: null,
+        sold: 624,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 11000, old: null },
+          "3 Hari": { price: 22000, old: null },
+          "7 Hari": { price: 48000, old: null },
+          "30 Hari": { price: 110000, old: null }
+        }
+      },
+      {
+        id: "rezzx-ff",
+        name: "Rezzx FF (No Root)",
+        sub: "REZZX",
+        platform: "ANDROID/iOS",
+        gradient: "grad-6",
+        promo: null,
+        sold: 895,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 11000, old: null },
+          "3 Hari": { price: 22000, old: null },
+          "7 Hari": { price: 45000, old: null },
+          "30 Hari": { price: 105000, old: null }
+        }
+      },
+      {
+        id: "kysty-v1",
+        name: "Kysty V1 (No Root)",
+        sub: "KYSTY V1",
+        platform: "ANDROID/iOS",
+        gradient: "grad-1",
+        promo: "PROMO",
+        sold: 142,
+        stock: "Ready",
+        isPermanentOnly: true,
+        variants: {
+          "Permanen": { price: 35000, old: 80000 }
+        }
+      },
+      {
+        id: "silent-cheats",
+        name: "Silent Cheats FF (No Root)",
+        sub: "SILENT CHEATS",
+        platform: "ANDROID",
+        gradient: "grad-7",
+        promo: null,
+        sold: 94,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 10000, old: null },
+          "3 Hari": { price: 20000, old: null },
+          "7 Hari": { price: 45000, old: null },
+          "30 Hari": { price: 100000, old: null }
+        }
+      },
+      {
+        id: "wolf-cheats",
+        name: "Wolf Cheats FF (No Root)",
+        sub: "WOLF CHEATS",
+        platform: "ANDROID",
+        gradient: "grad-11",
+        promo: null,
+        sold: 64,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 10000, old: null },
+          "3 Hari": { price: 20000, old: null },
+          "7 Hari": { price: 44000, old: null },
+          "30 Hari": { price: 98000, old: null }
+        }
+      },
+      {
+        id: "xreg-ff",
+        name: "Xreg FF (No Root)",
+        sub: "XREG FF",
+        platform: "ANDROID",
+        gradient: "grad-12",
+        promo: null,
+        sold: 248,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 10000, old: null },
+          "3 Hari": { price: 19000, old: null },
+          "7 Hari": { price: 40000, old: null },
+          "30 Hari": { price: 92000, old: null }
+        }
+      },
+      {
+        id: "myth-ff",
+        name: "Myth FF (No Root)",
+        sub: "MYTH FF",
+        platform: "ANDROID/iOS",
+        gradient: "grad-8",
+        promo: null,
+        sold: 53,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 9000, old: null },
+          "3 Hari": { price: 18000, old: null },
+          "7 Hari": { price: 38000, old: null },
+          "30 Hari": { price: 90000, old: null }
+        }
+      },
+      {
+        id: "phantom-ff",
+        name: "Phantom FF (No Root)",
+        sub: "PHANTOM",
+        platform: "ANDROID/iOS",
+        gradient: "grad-4",
+        promo: null,
+        sold: 328,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 9000, old: null },
+          "3 Hari": { price: 18000, old: null },
+          "7 Hari": { price: 36000, old: null },
+          "30 Hari": { price: 85000, old: null }
+        }
+      },
+      {
+        id: "zytron-pro",
+        name: "Zytron Pro FF (Root)",
+        sub: "ZYTRON PRO",
+        platform: "ANDROID",
+        gradient: "grad-9",
+        promo: null,
+        sold: 86,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 9000, old: null },
+          "3 Hari": { price: 17000, old: null },
+          "7 Hari": { price: 35000, old: null },
+          "30 Hari": { price: 88000, old: null }
+        }
+      },
+      {
+        id: "br-mods",
+        name: "BR Mods FF (No Root)",
+        sub: "BR MODS",
+        platform: "ANDROID",
+        gradient: "grad-10",
+        promo: null,
+        sold: 29,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 9000, old: null },
+          "3 Hari": { price: 17000, old: null },
+          "7 Hari": { price: 34000, old: null },
+          "30 Hari": { price: 82000, old: null }
+        }
+      },
+      {
+        id: "aimhack-ff",
+        name: "Aimhack FF (No Root)",
+        sub: "AIMHACK",
+        platform: "ANDROID/iOS",
+        gradient: "grad-5",
+        promo: null,
+        sold: 299,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 9000, old: null },
+          "3 Hari": { price: 16000, old: null },
+          "7 Hari": { price: 32000, old: null },
+          "30 Hari": { price: 78000, old: null }
+        }
+      },
+      {
+        id: "patoteam-ff",
+        name: "Patoteam FF (No Root)",
+        sub: "PATOTEAM",
+        platform: "ANDROID",
+        gradient: "grad-13",
+        promo: null,
+        sold: 53,
+        stock: "Ready",
+        variants: {
+          "1 Hari": { price: 9000, old: null },
+          "3 Hari": { price: 15000, old: null },
+          "7 Hari": { price: 30000, old: null },
+          "30 Hari": { price: 75000, old: null }
+        }
+      }
+    ];
+
+    const selectedVariant = {};
+    products.forEach(p => {
+      selectedVariant[p.id] = p.isPermanentOnly ? "Permanen" : "1 Hari";
     });
 
-    // Inisialisasi Rough Notation
-    window.addEventListener('DOMContentLoaded', () => {
-      if (window.RoughNotation) {
-        const { annotate } = RoughNotation;
-        const a1 = annotate(document.querySelector('#roughLogin'), { type: 'underline', color: '#38bdf8', strokeWidth: 3 });
-        a1.show();
-      }
-      const savedUser = localStorage.getItem('kysty_user');
-      if (savedUser) {
-        currentUser = savedUser;
-        document.getElementById('displayUser').textContent = currentUser;
-        showCatalog();
-      }
-    });
-
-    let currentUser = '';
-    let selectedDuration = '1 DAY';
-    let selectedPrice = '10.000';
-
-    function hideAll() {
-      document.getElementById('loginSection').classList.add('hidden');
-      document.getElementById('catalogSection').classList.add('hidden');
-      document.getElementById('orderSection').classList.add('hidden');
-      document.getElementById('paymentSection').classList.add('hidden');
+    function formatRupiah(num) {
+      return "Rp " + num.toLocaleString("id-ID");
     }
 
-    function handleLogin() {
-      const user = document.getElementById('loginUsername').value.trim();
-      const pass = document.getElementById('loginPassword').value.trim();
-      const err = document.getElementById('loginError');
+    function renderCatalog(filter = "") {
+      const grid = document.getElementById("catalog-grid");
+      grid.innerHTML = "";
 
-      if (user.length < 5) {
-        err.textContent = 'Username minimal 5 huruf!';
-        return;
-      }
-      if (pass.length < 5) {
-        err.textContent = 'Password minimal 5 huruf!';
-        return;
-      }
+      const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(filter.toLowerCase())
+      );
 
-      err.textContent = '';
-      currentUser = user;
-      localStorage.setItem('kysty_user', user);
-      document.getElementById('displayUser').textContent = user;
-      showCatalog();
-    }
-
-    function logout() {
-      localStorage.removeItem('kysty_user');
-      currentUser = '';
-      document.getElementById('logoutBtn').classList.add('hidden');
-      hideAll();
-      document.getElementById('loginSection').classList.remove('hidden');
-    }
-
-    function showCatalog() {
-      hideAll();
-      document.getElementById('catalogSection').classList.remove('hidden');
-      document.getElementById('logoutBtn').classList.remove('hidden');
-      if (window.RoughNotation) {
-        const a2 = RoughNotation.annotate(document.querySelector('#roughCatalog'), { type: 'highlight', color: 'rgba(124, 58, 237, 0.35)' });
-        a2.show();
-      }
-    }
-
-    function showOrder() {
-      hideAll();
-      document.getElementById('orderSection').classList.remove('hidden');
-    }
-
-    function selectDuration(el) {
-      document.querySelectorAll('.duration-item').forEach(item => item.classList.remove('active'));
-      el.classList.add('active');
-      selectedDuration = el.getAttribute('data-duration');
-      selectedPrice = el.getAttribute('data-price');
-    }
-
-    function showPayment() {
-      hideAll();
-      document.getElementById('sumDuration').textContent = selectedDuration;
-      document.getElementById('sumPrice').textContent = 'Rp ' + selectedPrice;
-      document.getElementById('sumUser').textContent = currentUser;
-      document.getElementById('paymentSection').classList.remove('hidden');
-      if (window.RoughNotation) {
-        const a3 = RoughNotation.annotate(document.querySelector('#roughPay'), { type: 'box', color: '#38bdf8', strokeWidth: 2 });
-        a3.show();
-      }
-    }
-
-    function sendToWhatsApp() {
-      const note = document.getElementById('buyerNote').value.trim() || '-';
-      const waNumber = '6283180424095';
-      const message =
-        `Halo Admin KYSTY! Saya sudah melakukan pembayaran via QRIS.\n\n` +
-        `*DETAIL PESANAN*\n` +
-        `• Username Web: ${currentUser}\n` +
-        `• Produk: DRIP CLIENT\n` +
-        `• Durasi: ${selectedDuration}\n` +
-        `• Total: Rp ${selectedPrice}\n` +
-        `• Catatan: ${note}\n\n` +
-        `Mohon segera diproses ya min, bukti transfer saya kirim di chat ini. Terima kasih!`;
-
-      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
-    }
-  </script>
-</body>
-</html>
+      filtered.forEach(p => {
+   
